@@ -1,0 +1,292 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Lower Bound on Lebesgue's Convex Universal Covering Constant (C_13b > 1671/2000)"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg proving ENNReal.ofReal (1671 / 2000 : ℝ) < volume K for every
+    convex set K covering all convex compact planar sets of exact diameter 1,
+    and consequently ENNReal.ofReal (1671 / 2000 : ℝ) ≤ lebesgueUniversalCoverConst
+    and ENNReal.ofReal (1671 / 2000 : ℝ) < lebesgueUniversalCoverConst for
+    Lebesgue's convex universal covering constant (teorth/optimizationproblems
+    constant 13b). Preserves all seven core definitions in namespace C13b
+    verbatim from G. Du's complementary Palomar-registered upper-bound
+    formalization PALOMAR-2026-12-19-000173 v1 (which in turn adapts planar
+    geometry definitions from Ethan Keller's moser-worm-improved-bounds; both
+    upstream sources are Apache-2.0 and not-contacted). Improves the unstarred
+    peer-reviewed catalog lower bound of Brass-Sharifi (2005, 0.832) to
+    1671/2000 = 0.8355 (certified via 167101/200000 = 0.835505) via an
+    independent pure-integer GMP-Nat Lean 4.36.0 realization adapting the
+    four-body (disk plus Reuleaux 3-, 5-, and 7-gons) 8D star-polygon shoelace
+    and second-order Taylor-certificate architecture (22,962 leaves, zero
+    native_decide, standard axioms only), while acknowledging stronger starred
+    unrefereed contemporary lower bounds in constants/13b.md (Kirschenman
+    0.83645*, Tomar 0.8366* with reported Lean 4 proofs of 0.836 on 4 bodies
+    and 0.8366 on 5 bodies, Pinho 0.83670*, and Blanco Gomez 0.8372*).
+  authors:
+    - "Anders Houlberg"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.OC"
+    - "math.CA"
+  msc2020:
+    - "52A40"
+    - "52A10"
+    - "28A75"
+
+sources:
+  - title: "Upper Bound on Lebesgue's Convex Universal Covering Constant"
+    authors:
+      - "G. Du"
+    id: "https://github.com/math-optimization-problems/c13b-lebesgue-universal-cover-constant/tree/a2aa324bf986"
+    type: "other"
+    location: "https://github.com/math-optimization-problems/c13b-lebesgue-universal-cover-constant/tree/a2aa324bf986/upper-bound-lean/Challenge.lean"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior Palomar-registered complementary upper-bound formalization
+      (PALOMAR-2026-12-19-000173 v1, Apache-2.0, proving C_13b < 0.84408135).
+      All seven core definitions in namespace C13b (Plane, HasUnitDiameter,
+      Covers, IsUniversalCover, IsConvexUniversalCover, coverAreas,
+      lebesgueUniversalCoverConst) are preserved verbatim in Challenge.lean
+      and C13b/Defs.lean so the lower bound uses definitionally identical core
+      definitions (importing both developments into a single Lean environment
+      would require namespace disambiguation for internal helpers such as
+      C13b.unitVec). No upstream upper-bound polygon or angle-selection modules
+      are incorporated.
+  - title: "Improved Bounds for Moser's Worm Problem (MoserWorm/Common/Defs.lean)"
+    authors:
+      - "Ethan Keller"
+    id: "https://github.com/ethan-keller/moser-worm-improved-bounds/tree/9a3394130fe4f7b1df6ffdeffda16601795d9ce4"
+    type: "other"
+    location: "https://github.com/ethan-keller/moser-worm-improved-bounds/blob/9a3394130fe4f7b1df6ffdeffda16601795d9ce4/MoserWorm/Common/Defs.lean"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Original upstream Apache-2.0 source of the planar geometry definitions
+      (Plane, IsConvexUniversalCover, coverAreas) adapted by G. Du in
+      PALOMAR-2026-12-19-000173 v1 and preserved verbatim here; attribution
+      preserved in NOTICE and THIRD_PARTY_NOTICES.md per Apache-2.0 Section 4(c)-(d).
+  - title: "A certified lower bound C_13b > 0.83645 for Lebesgue's universal covering problem"
+    authors:
+      - "W. Kirschenman"
+    id: "https://github.com/willk30/optimization-certificates/tree/c6c6d4ebd679498c44b696d068f20d947310f642/c13b-lower"
+    type: "other"
+    location: "https://github.com/willk30/optimization-certificates/blob/c6c6d4ebd679498c44b696d068f20d947310f642/c13b-lower/PROOF.md"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Starred unrefereed catalog lower bound 0.83645* using the four-body
+      family (disk plus Reuleaux 3-, 5-, and 7-gons) and 8D LP-weighted
+      star-polygon shoelace + second-order Taylor-certificate architecture
+      (444,667 leaves, Arb/MPFR verifiers). The present repository adapts this
+      four-body 8D Taylor architecture into an independent, compact
+      (22,962-leaf) pure-integer GMP-Nat Lean 4.36.0 formalization.
+  - title: "A lower bound for Lebesgue's universal cover problem"
+    authors:
+      - "Peter Brass"
+      - "Mehrbod Sharifi"
+    id: "https://doi.org/10.1142/S0218195905001828"
+    type: "paper"
+    location: "https://doi.org/10.1142/S0218195905001828"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Unstarred peer-reviewed catalog lower bound 0.832 (Int. J. Comput. Geom.
+      Appl. 15 (2005), 537-544), using a unit-diameter circle, equilateral
+      triangle, and regular pentagon.
+  - title: "A lower bound of 0.8366 for Lebesgue's universal covering problem"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "https://doi.org/10.5281/zenodo.23509970"
+    type: "other"
+    location: "https://github.com/tejasvi/lebesgue-cover-bound/tree/10af98606c98ca9ffd0d9f402cae1e2efe74b792"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Starred unrefereed catalog lower bound 0.8366* using five bodies (adding
+      the Reuleaux 9-gon) over an 11D box; repository documentation reports
+      kernel-checked Lean 4 proofs of 0.836 on 4 bodies (LebesgueCover.K8) and
+      0.8366 on 5 bodies (LebesgueCover.K11) with standard axioms.
+  - title: "Five-body lower bound C_13b > 8367/10000 = 0.83670"
+    authors:
+      - "Ricardo Pinho"
+    id: "https://github.com/rpinho/math-certificates/tree/af62ceb864979f5f1c84c085c93db925a1eabdc0/c13b/round2"
+    type: "other"
+    location: "https://github.com/rpinho/math-certificates/tree/af62ceb864979f5f1c84c085c93db925a1eabdc0/c13b/round2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Starred unrefereed five-body catalog lower bound 0.83670* (2,432,400 leaves)."
+  - title: "A lower bound of 0.8372 for Lebesgue's universal covering problem: certificate and search"
+    authors:
+      - "Roberto Blanco Gómez"
+    id: "https://doi.org/10.5281/zenodo.25091216"
+    type: "other"
+    location: "https://github.com/RobertoBlanco-lab/lebesgue-c13b-lower/tree/6c68353522069837857c188c2abb4e6ed93e47ab"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Starred unrefereed five-body catalog lower bound 0.8372* (16,136,184 leaves)."
+  - title: "Curves of constant width and Lebesgue's covering problem"
+    authors:
+      - "Ujjwal Mishra"
+    id: "arXiv:2608.30538"
+    type: "paper"
+    location: "https://arxiv.org/abs/2608.30538"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Starred unrefereed catalog lower bound 0.8344*."
+  - title: "Optimization Problems: Constant 13b (Lebesgue's universal covering constant, convex case)"
+    authors:
+      - "Terence Tao"
+    id: "https://teorth.github.io/optimizationproblems/constants/13b.html"
+    type: "other"
+    location: "https://teorth.github.io/optimizationproblems/constants/13b.html"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Reference entry defining Lebesgue's convex universal covering constant C_13b."
+
+related_formalizations:
+  - id: "https://github.com/math-optimization-problems/c13b-lebesgue-universal-cover-constant/tree/a2aa324bf986"
+    relationship: "builds-on"
+    note: >-
+      PALOMAR-2026-12-19-000173 v1 (complementary upper bound C_13b < 0.84408135
+      on definitionally identical core C13b definitions); this formalization
+      preserves its seven core C13b definitions verbatim and establishes a
+      complementary lower bound C_13b > 1671/2000 (importing both developments
+      together would require namespace disambiguation for internal helpers such
+      as C13b.unitVec).
+  - id: "https://github.com/ethan-keller/moser-worm-improved-bounds/tree/9a3394130fe4f7b1df6ffdeffda16601795d9ce4"
+    relationship: "builds-on"
+    note: >-
+      Original upstream Apache-2.0 source of the planar geometry definitions
+      (MoserWorm/Common/Defs.lean) adapted by G. Du in PALOMAR-2026-12-19-000173
+      v1 and preserved verbatim in Challenge.lean and C13b/Defs.lean.
+  - id: "https://github.com/tejasvi/lebesgue-cover-bound/tree/10af98606c98ca9ffd0d9f402cae1e2efe74b792"
+    relationship: "independent"
+    note: >-
+      Independent unrefereed Lean 4 formalization by Tejasvi Singh Tomar
+      reporting kernel-checked lower bounds of 0.836 on 4 bodies
+      (LebesgueCover.K8) and 0.8366 on 5 bodies (LebesgueCover.K11).
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Human-directed C++ 8D branch-and-bound certificate search and Lean
+        4.36.0 / Mathlib v4.36.0 proof engineering with pure-enum GMP-Nat
+        exact-integer Taylor-2 checking, followed by local Lean 4.36.0 kernel
+        and multi-checker verification (lake --wfail build, strict axiom gate,
+        leanchecker --fresh replay, leanexport, nanoda_bin, con-ron --verified,
+        local unsandboxed comparator diagnostic, scripts/Fidelity.lean, and
+        scripts/negative_controls.sh).
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra (reasoning effort: xhigh)"
+      framework: "OpenAI Codex CLI"
+      tool_setup: >-
+        Three-round isolated read-only blind audits of RC1, RC2, and frozen RC3
+        (including an independent exact-integer Python replay of all 22,962
+        leaves with 0 failures) to verify mathematical soundness, attribution,
+        Apache-2.0 notices, metadata, and verification scripts prior to v1.0.0
+        release.
+  notes: >-
+    Directed and maintained by Anders Houlberg (ORCID 0009-0001-5943-3957,
+    anders@ainders.dk, Ainders Math Lab, Copenhagen), who oversaw problem
+    selection, workflow supervision, theorem statements, provenance
+    documentation, and publication approval (this author oversight is not an
+    independent mathematical peer review). All proof terms are machine-checked
+    by Lean 4.36.0 with zero sorry in Solution, zero
+    native_decide/ofReduceBool/unsafe/partial/extern, and only the three
+    standard axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves C13b.c13b_weak_universal_cover_lb (ENNReal.ofReal (1671 / 2000 : ℝ) < volume K
+    for every convex set K covering all convex compact planar sets of exact
+    diameter 1) and C13b.c13b_lebesgue_universal_cover_lb
+    (ENNReal.ofReal (1671 / 2000 : ℝ) ≤ lebesgueUniversalCoverConst ∧
+    ENNReal.ofReal (1671 / 2000 : ℝ) < lebesgueUniversalCoverConst) in Lean
+    4.36.0 with Mathlib v4.36.0. The only sorry stubs are the two challenge
+    declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C13b.c13b_weak_universal_cover_lb"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "C13b.c13b_lebesgue_universal_cover_lb"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All seven core definitions in namespace C13b (Plane, HasUnitDiameter,
+    Covers, IsUniversalCover, IsConvexUniversalCover, coverAreas,
+    lebesgueUniversalCoverConst) match PALOMAR-2026-12-19-000173 v1 verbatim
+    and are verified definitionally equal via rfl in scripts/Fidelity.lean.
+    Two local helper definitions (HasExactUnitDiameter and
+    IsWeakConvexUniversalCover) are added; scripts/Fidelity.lean proves that
+    IsWeakConvexUniversalCover K is equivalent to IsConvexUniversalCover K and
+    to the exact constants/13b.md wording (convex planar sets of diameter 1,
+    without imposing compactness), that the corresponding catalog area family
+    equals C13b.coverAreas, that a finite-area convex universal cover exists,
+    and derives the strict lower bound for the catalog formulation directly.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI Codex (gpt-6.3-astra, xhigh; three-round isolated blind pre-submission audit and exact-integer Python replay)"
+  notes: >-
+    No independent external human peer review of the mathematics was completed
+    prior to submission. Anders Houlberg directed the project, supervised the
+    workflow, inspected theorem statements, provenance metadata, and release
+    artifacts, and approved publication. Pre-submission verification consisted
+    of: (1) local clean-build Lean 4.36.0 multi-kernel checks on frozen RC3
+    (lake --wfail build, strict axiom gate, leanchecker --fresh, leanexport +
+    nanoda_bin, con-ron --verified, local unsandboxed comparator diagnostic,
+    scripts/Fidelity.lean, and scripts/negative_controls.sh); and (2) three
+    rounds of isolated, zero-prior-context automated audits by OpenAI Codex
+    (gpt-6.3-astra, xhigh) inspecting all mathematical modules, independently
+    replaying all 22,962 leaves in exact Python integer arithmetic (0 failures),
+    and reaching 0 BLOCKER / 0 MAJOR on RC3 (this v1.0.0 release updates only
+    formalization.yaml, README.md, and SHA256SUMS.txt for publication provenance
+    clarity while keeping all 49/49 Lean source files, NOTICE,
+    THIRD_PARTY_NOTICES.md, and scripts/ 100% byte-identical to RC3). Palomar's
+    own Linux x86_64 bwrap mechanical verification and automated editorial
+    review take place before the registration decision and are separate from
+    pre-submission review.
+
+alignment:
+  namespace: "C13b"
+  statements:
+    - source: "Strict lower bound volume K > 1671/2000 for every convex cover of all convex compact planar sets of exact diameter 1"
+      lean: "C13b.c13b_weak_universal_cover_lb"
+      module: "Solution"
+      status: "proved"
+    - source: "Lower bound C_13b > 1671/2000 (and 1671/2000 <= C_13b) for Lebesgue's convex universal covering constant"
+      lean: "C13b.c13b_lebesgue_universal_cover_lb"
+      module: "Solution"
+      status: "proved"

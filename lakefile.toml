@@ -1,0 +1,28 @@
+name = "c13b_lebesgue_universal_cover_lb"
+version = "0.1.0"
+description = "Lean 4.36.0 formalization proving C_13b >= 1671/2000 (0.8355) for Lebesgue's convex universal covering constant"
+license = "Apache-2.0"
+keywords = ["math", "lebesgue-universal-cover", "convex-geometry", "lower-bound"]
+defaultTargets = ["C13b", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "C13b"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

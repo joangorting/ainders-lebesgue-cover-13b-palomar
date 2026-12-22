@@ -1,0 +1,38 @@
+Lebesgue Universal Covering Constant Lower Bound (`C_13b > 1671/2000`)
+Copyright (c) 2026 Anders Houlberg
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Upstream Attributions (preserved pursuant to Apache-2.0 Section 4(c)-(d)):
+
+1. Planar geometry definitions (`Plane`, `IsConvexUniversalCover`, `coverAreas`,
+   and the ambient Euclidean-isometry covering setup) in `Challenge.lean` and
+   `C13b/Defs.lean` originate in `MoserWorm/Common/Defs.lean` of
+   `ethan-keller/moser-worm-improved-bounds`
+   (commit 9a3394130fe4f7b1df6ffdeffda16601795d9ce4),
+   Copyright (c) 2026 Ethan Keller, licensed under the Apache License, Version 2.0.
+   This attribution is preserved from G. Du's upstream `NOTICE` file.
+
+2. All seven core definitions in namespace `C13b` (`Plane`, `HasUnitDiameter`,
+   `Covers`, `IsUniversalCover`, `IsConvexUniversalCover`, `coverAreas`,
+   `lebesgueUniversalCoverConst`) in `Challenge.lean` and `C13b/Defs.lean`
+   (and reproduced in `scripts/Fidelity.lean` inside namespace `RefDu13b` for
+   `rfl` definitional-equality checking) are preserved verbatim from
+   `math-optimization-problems/c13b-lebesgue-universal-cover-constant`
+   (`upper-bound-lean/Challenge.lean`, `upper-bound-lean/LebesgueCover/Defs.lean`,
+   commit a2aa324bf986, registered as `PALOMAR-2026-12-19-000173 v1`, itself
+   derived from commit 86cb7c25557828c35db700cd15c971946665e537),
+   Copyright (c) 2026 G. Du, licensed under the Apache License, Version 2.0.
+   Modifications relative to upstream `Challenge.lean` / `Defs.lean`: added the
+   two helper predicates `HasExactUnitDiameter` and `IsWeakConvexUniversalCover`
+   and the lower-bound target theorems `c13b_weak_universal_cover_lb` and
+   `c13b_lebesgue_universal_cover_lb`. No upstream upper-bound polygon,
+   angle-selection, or constant-width modules are incorporated into this repository.
+
+3. All lower-bound formalization modules (`C13b/Bodies.lean`, `C13b/StarMeasure.lean`,
+   `C13b/VertTableData.lean`, `C13b/VertTable.lean`, `C13b/Reduction.lean`,
+   `C13b/Far2DData.lean`, `C13b/FarCutoff.lean`, `C13b/CertChecker.lean`,
+   `C13b/CertTaylor.lean`, `C13b/CertSound.lean`, `C13b/Cert/Chunk00.lean` through
+   `C13b/Cert/Chunk31.lean`, `C13b/Cert/Master.lean`, `C13b/Main.lean`, `C13b.lean`,
+   `Solution.lean`) and verification scripts (`scripts/`):
+   Copyright (c) 2026 Anders Houlberg, licensed under the Apache License, Version 2.0.
